@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طاها | خانه چای و ادویه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211C17;
+    --ink-soft:#4A4038;
+    --parchment:#F2E9D8;
+    --parchment-2:#E9DCC0;
+    --saffron:#D9A441;
+    --green:#38493A;
+    --green-deep:#232F25;
+    --rust:#A8492D;
+    --line: rgba(33,28,23,0.14);
+    --line-light: rgba(242,233,216,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Vazirmatn', sans-serif;
+    background:var(--parchment);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  ::selection{background:var(--saffron);color:var(--ink);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Seal signature element ---------- */
+  .seal{
+    width:64px;height:64px;border-radius:50%;
+    border:1.5px solid currentColor;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;flex-shrink:0;
+  }
+  .seal::before{
+    content:"";
+    position:absolute;inset:6px;
+    border:1px dashed currentColor;
+    border-radius:50%;
+    opacity:.55;
+  }
+  .seal span{
+    font-size:11px;font-weight:700;letter-spacing:.5px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(242,233,216,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .seal{width:38px;height:38px;color:var(--green);}
+  .brand .seal span{font-size:15px;}
+  .brand-name{font-size:20px;font-weight:900;letter-spacing:.5px;}
+  .brand-tag{font-size:11px;color:var(--ink-soft);letter-spacing:1px;}
+  .nav-links{display:flex;gap:28px;font-size:15px;font-weight:500;}
+  .nav-links a{position:relative;padding:4px 0;}
+  .nav-links a::after{
+    content:"";position:absolute;bottom:0;right:0;left:0;height:1.5px;
+    background:var(--rust);transform:scaleX(0);transform-origin:right;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .cart-btn{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--ink);border-radius:999px;
+    padding:9px 16px;font-size:14px;font-weight:700;
+    transition:background .2s ease,color .2s ease;
+  }
+  .cart-btn:hover{background:var(--ink);color:var(--parchment);}
+  .cart-count{
+    background:var(--rust);color:#fff;border-radius:999px;
+    min-width:20px;height:20px;font-size:11px;
+    display:flex;align-items:center;justify-content:center;padding:0 5px;
+  }
+  .menu-toggle{display:none;font-size:26px;}  
+  /* ---------- Mobile nav menu ---------- */
+    .mobile-menu{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(33,28,23,.5);
+  z-index:90;opacity:0;pointer-events:none;
+  transition:opacity .3s ease;
+}
+  .mobile-menu.show{opacity:1;pointer-events:auto;}
+  .mobile-menu-panel{
+    position:absolute;top:0;right:0;bottom:0;width:min(320px,86vw);
+    background:var(--parchment);
+    transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;
+    box-shadow:-16px 0 40px rgba(0,0,0,.2);
+    padding:24px;
+  }
+  .mobile-menu.show .mobile-menu-panel{transform:translateX(0);}
+  .mobile-menu-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line);
+  }
+  .mobile-menu-head span{font-weight:900;font-size:17px;}
+  .mobile-menu-close{font-size:22px;}
+  .mobile-menu-links{display:flex;flex-direction:column;gap:4px;}
+  .mobile-menu-links a{
+    padding:14px 4px;font-size:16px;font-weight:600;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--green-deep);color:var(--parchment);
+    position:relative;overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;
+    padding:88px 24px 76px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:2px;color:var(--saffron);
+    font-weight:700;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--saffron);}
+  .hero h1{
+    font-size:clamp(34px,5vw,58px);
+    font-weight:900;line-height:1.28;margin:0 0 22px;
+  }
+  .hero h1 em{color:var(--saffron);font-style:normal;}
+  .hero p{font-size:16.5px;color:rgba(242,233,216,0.78);max-width:46ch;margin:0 0 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:14.5px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--saffron);color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(217,164,65,.35);}
+  .btn-ghost{border:1px solid rgba(242,233,216,0.4);color:var(--parchment);}
+  .btn-ghost:hover{border-color:var(--parchment);}
+
+  .hero-stats{display:flex;gap:30px;margin-top:44px;}
+  .hero-stats div{border-right:1px solid rgba(242,233,216,0.2);padding-right:18px;}
+  .hero-stats div:first-child{border-right:none;padding-right:0;}
+  .hero-stats b{display:block;font-size:24px;color:var(--saffron);font-weight:900;}
+  .hero-stats span{font-size:12.5px;color:rgba(242,233,216,0.6);}
+
+  .hero-art{
+    aspect-ratio:1/1.05;border-radius:22px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(217,164,65,.35), transparent 55%),
+      linear-gradient(155deg, #2E3D2F, #1A241B 70%);
+    position:relative;border:1px solid rgba(242,233,216,0.12);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-art .seal{
+    width:150px;height:150px;color:var(--saffron);
+    animation:spin 26s linear infinite;
+  }
+  .hero-art .seal span{font-size:13px;line-height:1.5;text-align:center;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .hero-art .seal{animation:none;}
+  }
+
+  /* ---------- Marquee strip ---------- */
+  .strip{
+    background:var(--saffron);color:var(--ink);
+    padding:11px 0;font-size:13px;font-weight:700;letter-spacing:.5px;
+    overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);
+  }
+  .strip-inner{display:inline-flex;gap:40px;animation:marquee 26s linear infinite;}
+  .strip:hover .strip-inner{animation-play-state:paused;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.strip-inner{animation:none;}}
+
+  /* ---------- Section headers ---------- */
+  .section{padding:80px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:42px;gap:20px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin:0 0 6px;}
+  .section-head p{color:var(--ink-soft);margin:0;font-size:14.5px;}
+
+  /* ---------- Category chips ---------- */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;}
+  .chip{
+    padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+    font-size:13.5px;font-weight:600;color:var(--ink-soft);
+    transition:all .2s ease;
+  }
+  .chip.active,.chip:hover{background:var(--green);border-color:var(--green);color:var(--parchment);}
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(33,28,23,.09);}
+  .card-media{
+    aspect-ratio:4/3;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    font-size:52px;
+  }
+  .card-badge{
+    position:absolute;top:12px;right:12px;
+    background:var(--rust);color:#fff;font-size:11px;font-weight:700;
+    padding:5px 10px;border-radius:999px;
+  }
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .card-cat{font-size:11.5px;color:var(--ink-soft);letter-spacing:.5px;}
+  .card-title{font-size:16.5px;font-weight:700;margin:0;}
+  .card-desc{font-size:13px;color:var(--ink-soft);flex:1;margin:0;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+  .price{font-size:16px;font-weight:900;}
+  .price small{font-size:11px;font-weight:500;color:var(--ink-soft);}
+  .add-btn{
+    background:var(--ink);color:var(--parchment);
+    padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;
+    transition:background .2s ease;
+  }
+  .add-btn:hover{background:var(--rust);}
+
+  /* ---------- Story section ---------- */
+  .story{background:var(--parchment-2);}
+  .story .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center;}
+  .story-art{
+    aspect-ratio:1/1;border-radius:20px;
+    background:linear-gradient(160deg,#D9A441,#A8492D);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .story h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin:0 0 18px;}
+  .story p{color:var(--ink-soft);margin:0 0 16px;font-size:15px;}
+  .story-list{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+  .story-item{display:flex;gap:14px;align-items:flex-start;}
+  .story-item .seal{width:40px;height:40px;color:var(--green);flex-shrink:0;}
+  .story-item .seal span{font-size:15px;}
+  .story-item h4{margin:0 0 3px;font-size:14.5px;font-weight:700;}
+  .story-item p{margin:0;font-size:13px;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;
+  }
+  .testi p{font-size:14.5px;color:var(--ink-soft);margin:0 0 16px;}
+  .testi-who{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;}
+  .stars{color:var(--saffron);font-size:13px;margin-bottom:10px;}
+
+  /* ---------- Newsletter ---------- */
+  .news{
+    background:var(--ink);color:var(--parchment);border-radius:22px;
+    padding:52px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  }
+  .news h3{font-size:24px;font-weight:900;margin:0 0 8px;}
+  .news p{margin:0;color:rgba(242,233,216,.7);font-size:14px;}
+  .news-form{display:flex;gap:10px;}
+  .news-form input{
+    padding:13px 18px;border-radius:999px;border:1px solid rgba(242,233,216,.3);
+    background:transparent;color:var(--parchment);font-family:inherit;font-size:14px;min-width:240px;
+  }
+  .news-form input::placeholder{color:rgba(242,233,216,.5);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--green-deep);color:rgba(242,233,216,.75);padding:60px 0 24px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px;}
+  .foot-brand{display:flex;gap:10px;align-items:center;margin-bottom:14px;}
+  .foot-brand .seal{width:36px;height:36px;color:var(--saffron);}
+  .foot-brand .seal span{font-size:14px;}
+  footer h5{color:var(--parchment);font-size:14px;font-weight:700;margin:0 0 16px;}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+  footer ul a:hover{color:var(--saffron);}
+  .foot-bottom{
+    border-top:1px solid var(--line-light);padding-top:22px;
+    display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(33,28,23,.5);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:60;
+  }
+  .overlay.show{opacity:1;pointer-events:auto;}
+  .drawer{
+    position:fixed;top:0;bottom:0;left:0;width:min(400px,92vw);
+    background:var(--parchment);z-index:61;
+    transform:translateX(-100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;box-shadow:20px 0 50px rgba(0,0,0,.2);
+  }
+  .drawer.show{transform:translateX(0);}
+  .drawer-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 22px;border-bottom:1px solid var(--line);
+  }
+  .drawer-head h3{margin:0;font-size:18px;font-weight:900;}
+  .drawer-close{font-size:22px;}
+  .drawer-items{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:16px;}
+  .drawer-empty{color:var(--ink-soft);font-size:14px;text-align:center;padding:60px 0;}
+  .d-item{display:flex;gap:12px;align-items:center;}
+  .d-item-media{
+    width:56px;height:56px;border-radius:10px;background:var(--parchment-2);
+    display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+  }
+  .d-item-info{flex:1;}
+  .d-item-info h4{margin:0 0 3px;font-size:14px;font-weight:700;}
+  .d-item-info span{font-size:12.5px;color:var(--ink-soft);}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:6px;}
+  .qty button{
+    width:22px;height:22px;border:1px solid var(--line);border-radius:6px;
+    font-size:14px;display:flex;align-items:center;justify-content:center;
+  }
+  .qty span{font-size:13px;font-weight:700;min-width:16px;text-align:center;}
+  .d-remove{font-size:12px;color:var(--rust);margin-top:4px;}
+  .drawer-foot{border-top:1px solid var(--line);padding:20px 22px 26px;}
+  .drawer-total{display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:14px;}
+  .checkout-btn{
+    width:100%;padding:14px;border-radius:999px;background:var(--ink);color:var(--parchment);
+    font-weight:700;font-size:14.5px;
+  }
+  .checkout-btn:hover{background:var(--rust);}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--parchment);padding:13px 22px;border-radius:999px;
+    font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s ease;z-index:80;
+    display:flex;align-items:center;gap:8px;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- Checkout modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(33,28,23,.55);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:70;
+  }
+  .modal-overlay.show{opacity:1;pointer-events:auto;}
+  .modal{
+    background:#fff;border-radius:18px;padding:34px;max-width:420px;width:100%;
+    transform:scale(.95);transition:transform .3s ease;text-align:center;
+  }
+  .modal-overlay.show .modal{transform:scale(1);}
+  .modal .seal{width:60px;height:60px;color:var(--green);margin:0 auto 18px;}
+  .modal .seal span{font-size:12px;}
+  .modal h3{margin:0 0 10px;font-size:20px;font-weight:900;}
+  .modal p{color:var(--ink-soft);font-size:14px;margin:0 0 24px;}
+  .modal input,.modal textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+    font-family:inherit;font-size:14px;margin-bottom:12px;background:var(--parchment);
+  }
+  .modal-close-btn{width:100%;padding:13px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .hero .wrap{grid-template-columns:1fr;padding-top:52px;}
+    .hero-art{max-width:340px;margin:0 auto;order:-1;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .story .wrap{grid-template-columns:1fr;}
+    .story-art{max-width:320px;margin:0 auto;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .news{flex-direction:column;text-align:center;}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap;gap:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="seal"></span>ط</div>
+      <div>
+        <div class="brand-name">طاها</div>
+        <div class="brand-tag">مارکت پلیس</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#shop">فروشگاه</a>
+      <a href="#story">درباره ما</a>
+      <a href="#reviews">نظرات</a>
+      <a href="#contact">خانواده</a>
+      <a href="seller-register.html">همکاری با ما</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()">
+        🧺 سبد خرید <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" onclick="openMobileMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">تمام اجناس با کیفیت </div>
+      <h1>عطر <em>بازار</em> را<br>به خانه‌ات دعوت کن</h1>
+      <p>چای، ادویه و آجیل‌های دستچین‌شده از باغ‌ها و عطاری‌های سراسر ایران؛ بدون واسطه، با طاها اصالت روی هر بسته.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn btn-primary">مشاهده فروشگاه</a>
+        <a href="#story" class="btn btn-ghost">داستان ما</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>+۳۰۰</b><span>محصول اصیل</span></div>
+        <div><b>۴۸ ساعت</b><span>ارسال سریع</span></div>
+        <div><b>۴.۹ / ۵</b><span>رضایت مشتریان</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="seal"><span>مُهر<br>اصالت<br>طاها</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span>ارسال رایگان بالای ۵۰۰ هزار تومان</span>
+    <span>◆</span><span>ضمانت بازگشت وجه ۷ روزه</span>
+    <span>◆</span><span>بسته‌بندی دست‌ساز</span>
+    <span>◆</span><span>پرداخت امن_پرداخت انلاین </span>
+    <span>◆</span><span>ارسال رایگان بالای ۵۰۰ هزار تومان</span>
+    <span>◆</span><span>ضمانت بازگشت وجه ۷ روزه</span>
+    <span>◆</span><span>بسته‌بندی دست‌ساز</span>
+    <span>◆</span><span>پرداخت امن-پرداخت انلاین بادرگاهدرگاه معتبر</span>
+  </div>
+</div>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>محصولات پرطرفدار</h2>
+        <p>هر خرید یک سفر کوچک به دل بازار سنتی است</p>
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip active" data-cat="all">همه</button>
+      <button class="chip" data-cat="چای">چای</button>
+      <button class="chip" data-cat="ادویه">ادویه</button>
+      <button class="chip" data-cat="خشکبار">خشکبار</button>
+      <button class="chip" data-cat="گیاهی">دمنوش گیاهی</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="section story" id="story">
+  <div class="wrap">
+    <div class="story-art">
+      <div class="seal" style="color:rgba(255, 255, 255, 0.815);width:130px;height:130px;">
+        <span style="font-size:13px;"> 1405<br>سال ساخت</span>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--rust);">داستان طاها</div>
+      <h2>از یک فکر کوچک تا هدفی بزرگ</h2>
+      <p>پونه با یک بساط کوچک ادویه در دالان بازار تبریز شروع شد. امروز، همان دقت انتخاب و همان رابطه‌ی مستقیم با کشاورزان و عطاری‌های محلی را حفظ کرده‌ایم؛ فقط بسته‌بندی و آدرس عوض شده.</p>
+      <div class="story-list">
+        <div class="story-item">
+          <div class="seal"><span>۰۱</span></div>
+          <div><h4>انتخاب دستی</h4><p>هر محموله پیش از بسته‌بندی توسط کارشناس ما تست می‌شود.</p></div>
+        </div>
+        <div class="story-item">
+          <div class="seal"><span>۰۲</span></div>
+          <div><h4>ارتباط مستقیم</h4><p>خرید مستقیم از کشاورز، بدون واسطه‌های چندگانه.</p></div>
+        </div>
+        <div class="story-item">
+          <div class="seal"><span>۰۳</span></div>
+          <div><h4>بسته‌بندی پایدار</h4><p>بسته‌بندی‌های قابل بازیافت و قابل استفاده مجدد.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>حرف مشتری‌ها</h2></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>«زعفران‌شون واقعاً رشته‌های درشت و پررنگه، دقیقاً مثل چیزی که از مادربزرگم می‌خریدم.»</p>
+        <div class="testi-who">🫖 نگار، تهران</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>«بسته‌بندی خیلی شیک بود، برای هدیه هم عالیه. ارسال هم زودتر از موعد رسید.»</p>
+        <div class="testi-who">🌿 آرمان، اصفهان</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★☆</div>
+        <p>«دمنوش گیاهی‌شون شده عادت هر شبم. فقط کاش بسته‌های بزرگ‌تر هم داشتن.»</p>
+        <div class="testi-who">🍵 سارا، شیراز</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0;">
+  <div class="wrap">
+    <div class="news">
+      <div>
+        <h3>عضو خانواده طاها شو</h3>
+        <p>از محصولات تازه و تخفیف‌های ویژه باخبر شو</p>
+      </div>
+      <form class="news-form" onsubmit="event.preventDefault(); showToast('با تشکر از عضویت شما 🌿');">
+        <input type="email" placeholder="ایمیل شما" required>
+        <button type="submit" class="btn btn-primary">عضویت</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <div class="seal"><span>ط</span></div>
+          <div class="brand-name" style="color:var(--parchment);">طاها</div>
+        </div>
+        <p style="font-size:13.5px;max-width:32ch;">      از دل بازار تا خانه شما.</p>
+      </div>
+      <div>
+        <h5>فروشگاه</h5>
+        <ul><li><a href="#shop">مدوپوشاک</a></li><li><a href="#shop">سوپرمارکت و مواد غذایی</a></li><li><a href="#shop">لوازم تحریر</a></li><li><a href="#shop">محصولات بومی و محلی</a>>/a></li></ul>
+      </div>
+      <div>
+        <h5>شرکت</h5>
+        <ul><li><a href="#story">درباره ما</a></li><li><a href="#reviews">نظرات</a></li><li><a href="#">همکاری با ما</a></li></ul>
+      </div>
+      <div>
+        <h5>پشتیبانی</h5>
+        <ul><li><a href="#">سوالات متداول</a></li><li><a href="#">شرایط ارسال</a></li><li><a href="#contact">تماس با ما</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ۱۴۰۴ طاها — همه حقوق محفوظ است</span>
+      <span>طراحی و ساخته‌شده با ❤ برای دوستداران طعم اصیل</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>سبد خرید</h3>
+    <button class="drawer-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>جمع کل</span><span id="drawerTotal">۰ تومان</span></div>
+    <button class="checkout-btn" onclick="checkout()">ثبت سفارش</button>
+  </div>
+</aside>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="seal"><span>ثبت<br>شد</span></div>
+    <h3>سفارش شما ثبت شد!</h3>
+    <p>این یک نسخه نمایشی است — برای فعال‌سازی پرداخت واقعی، باید به یک درگاه پرداخت متصل شود.</p>
+    <button class="modal-close-btn" onclick="closeModal()">متوجه شدم</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="mobile-menu" id="mobileMenu" onclick="if(event.target===this) closeMobileMenu()">
+  <div class="mobile-menu-panel">
+    <div class="mobile-menu-head">
+      <span>منو</span>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    </div>
+    <nav class="mobile-menu-links">
+      <a href="#shop" onclick="closeMobileMenu()">فروشگاه</a>
+      <a href="#story" onclick="closeMobileMenu()">درباره ما</a>
+      <a href="#reviews" onclick="closeMobileMenu()">نظرات</a>
+      <a href="#contact" onclick="closeMobileMenu()">تماس</a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  const products = [
+    {id:1, cat:"چای", icon:"🍃", name:"چای سیاه لاهیجان ممتاز", desc:"برداشت اول بهار، طعم پررنگ و خوش‌عطر", price:185000, badge:"پرفروش"},
+    {id:2, cat:"ادویه", icon:"🌸", name:"زعفران سرگل درجه یک", desc:"رشته‌های کامل، عطر و رنگ‌دهی بالا", price:420000, badge:"محدود"},
+    {id:3, cat:"خشکبار", icon:"🌰", name:"پسته اکبری برشته", desc:"شور ملایم، بو داده تازه", price:265000},
+    {id:4, cat:"گیاهی", icon:"🌼", name:"دمنوش بابونه و اسطوخودوس", desc:"آرامش‌بخش، مناسب پیش از خواب", price:98000},
+    {id:5, cat:"ادویه", icon:"🔥", name:"زردچوبه خام دستچین", desc:"آسیاب‌شده تازه، بدون افزودنی", price:62000},
+    {id:6, cat:"چای", icon:"🍵", name:"چای سبز کوهی گیلان", desc:"ملایم و طبیعی، سرشار از آنتی‌اکسیدان", price:150000},
+    {id:7, cat:"خشکبار", icon:"🍇", image:"images/a26.jpg.png", name:"کشمش سبز آفتابی", desc:"بدون شکر افزوده، طبیعی", price:12000000000000000},
+    {id:8, cat:"گیاهی", icon:"🌿", name:"دمنوش نعنا و پونه کوهی", desc:"خنک و گوارا، مناسب بعد از غذا", price:75000, badge:"جدید"},
+    {id:9, cat:"ادویه", icon:"🌶️", name:"سماق دانه‌درشت", desc:"ترش و خوش‌رنگ، مناسب سالاد و کباب", price:54000},
+  ];
+
+  let cart = {}; // {id: qty}
+
+  function formatPrice(n){ return n.toLocaleString('fa-IR') + ' تومان'; }
+
+  function renderGrid(filter){
+    const grid = document.getElementById('productGrid');
+    const list = filter && filter !== 'all' ? products.filter(p=>p.cat===filter) : products;
+    grid.innerHTML = list.map(p => `
+      <div class="card">
+        <div class="card-media" style="background:linear-gradient(160deg,#EADFC4,#DCCB9F);">
+          ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+          ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">` : p.icon}
+        </div>
+        <div class="card-body">
+          <span class="card-cat">${p.cat}</span>
+          <h3 class="card-title">${p.name}</h3>
+          <p class="card-desc">${p.desc}</p>
+          <div class="card-foot">
+            <span class="price">${formatPrice(p.price)}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">افزودن</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      renderGrid(chip.dataset.cat);
+    });
+  });
+
+  function addToCart(id){
+    cart[id] = (cart[id] || 0) + 1;
+    updateCartUI();
+    const p = products.find(x=>x.id===id);
+    showToast(`«${p.name}» به سبد اضافه شد`);
+  }
+
+  function changeQty(id, delta){
+    if(!cart[id]) return;
+    cart[id] += delta;
+    if(cart[id] <= 0) delete cart[id];
+    updateCartUI();
+  }
+
+  function removeItem(id){
+    delete cart[id];
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    const ids = Object.keys(cart);
+    const count = ids.reduce((sum,id)=>sum+cart[id],0);
+    document.getElementById('cartCount').textContent = count;
+
+    const itemsEl = document.getElementById('drawerItems');
+    if(ids.length === 0){
+      itemsEl.innerHTML = `<div class="drawer-empty">🧺<br>سبد خرید شما خالی است</div>`;
+    } else {
+      itemsEl.innerHTML = ids.map(id=>{
+        const p = products.find(x=>x.id==id);
+        return `
+          <div class="d-item">
+            <div class="d-item-media">${p.icon}</div>
+            <div class="d-item-info">
+              <h4>${p.name}</h4>
+              <span>${formatPrice(p.price)}</span>
+              <div class="qty">
+                <button onclick="changeQty(${id},-1)">−</button>
+                <span>${cart[id]}</span>
+                <button onclick="changeQty(${id},1)">+</button>
+                <button class="d-remove" onclick="removeItem(${id})" style="margin-right:10px;">حذف</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    const total = ids.reduce((sum,id)=> sum + cart[id]*products.find(x=>x.id==id).price, 0);
+    document.getElementById('drawerTotal').textContent = formatPrice(total);
+  }
+  function openMobileMenu(){
+  document.getElementById('mobileMenu').classList.add('show');
+}
+function closeMobileMenu(){
+  document.getElementById('mobileMenu').classList.remove('show');
+}
+  function openCart(){
+    document.getElementById('drawer').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeCart(){
+    document.getElementById('drawer').classList.remove('show');
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  function checkout(){
+    if(Object.keys(cart).length === 0){
+      showToast('سبد خرید شما خالی است');
+      return;
+    }
+    closeCart();
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.remove('show');
+    cart = {};
+    updateCartUI();
+  }
+
+  let toastTimer;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 2400);
+  }
+
+  renderGrid('all');
+  updateCartUI();
+</script>
+
+</body>
+</html>
